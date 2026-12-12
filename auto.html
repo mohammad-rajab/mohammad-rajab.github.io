@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مركز الأداء المتقدم لصيانة وفحص السيارات | عمّان</title>
+  <style>
+    :root {
+      --bg: #111827;
+      --surface: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --primary: #f59e0b;
+      --primary-dark: #d97706;
+      --border: #374151;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.7; }
+    .demo-banner {
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .demo-banner a { color: #22c55e; font-weight: 700; text-decoration: none; margin-right: 6px; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .brand { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #111827;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .hero { padding: 60px 16px; text-align: center; }
+    .badge { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--primary); padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px; }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 16px; line-height: 1.3; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-size: 1.08rem; }
+    .section-title { font-size: 1.5rem; margin: 44px 0 20px; border-right: 4px solid var(--primary); padding-right: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .booking-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-top: 44px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0; }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    footer { text-align: center; color: var(--muted); padding: 36px 0 20px; border-top: 1px solid var(--border); margin-top: 56px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    هذا نموذج حي لمركز صيانة سيارات — هل تريد موقعاً مشابهاً لعملك؟ <a href="https://aburajab.me">اطلبه من هنا (aburajab.me) ↗</a>
+  </div>
+
+  <div class="container">
+    <nav>
+      <div class="brand">الأداء المتقدم للسيارات</div>
+      <a class="btn" style="padding: 8px 16px; font-size: 0.9rem;" href="#booking">احجز فحصك الآن</a>
+    </nav>
+
+    <section class="hero">
+      <span class="badge">عمّان — الأردن | خبرة في السيارات الحديثة والهايبرد</span>
+      <h1>تشخيص دقيق، صيانة موثوقة، وقطع غيار أصلية لسيارتك</h1>
+      <p>نقدم خدمات الفحص الإلكتروني المتقدم (OBD-II)، صيانة أنظمة الهايبرد والكهرباء، والميكانيك العام بأحدث الأجهزة وبضمان على العمل.</p>
+      <a class="btn" href="#booking">احجز موعد صيانة عبر واتساب</a>
+    </section>
+
+    <h2 class="section-title">خدماتنا الرئيسية</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>فحص كمبيوتر وبرمجة (OBD-II)</h3>
+        <p>قراءة وتحليل جميع أكواد الأعطال (DTCs) وفحص الحساسات ووحدات التحكم الإلكترونية بدقة.</p>
+      </div>
+      <div class="card">
+        <h3>صيانة أنظمة الهايبرد</h3>
+        <p>فحص كفاءة البطاريات، تنظيف نظام التبريد، ومعايرة أنظمة الشحن للسيارات الهجينة.</p>
+      </div>
+      <div class="card">
+        <h3>الميكانيك والصيانة الدورية</h3>
+        <p>تبديل الزيوت والفلاتر، صيانة أنظمة الفرامل (ABS) والتعليق، وتجهيز السيارة للفحص الفني.</p>
+      </div>
+      <div class="card">
+        <h3>توفير قطع الغيار</h3>
+        <p>تأمين قطع الغيار الأصلية والتجارية المكفولة للسيارات اليابانية والكورية والألمانية.</p>
+      </div>
+    </div>
+
+    <div class="booking-box" id="booking">
+      <h2 style="margin-bottom: 8px;">احجز موعدك أو استفسر عن قطعة غيار</h2>
+      <p style="color: var(--muted); font-size: 0.95rem;">اختر بيانات سيارتك وسيتم تحويلك مباشرة إلى واتساب المركز لتأكيد الموعد.</p>
+      <div class="form-grid">
+        <input type="text" id="carModel" placeholder="نوع وموديل السيارة (مثال: تويوتا بريوس 2010)">
+        <select id="serviceType">
+          <option value="فحص كمبيوتر شامل">فحص كمبيوتر شامل (OBD-II)</option>
+          <option value="صيانة هايبرد وكهرباء">صيانة هايبرد وكهرباء</option>
+          <option value="ميكانيك وصيانة دورية">ميكانيك وصيانة دورية</option>
+          <option value="استفسار عن قطع غيار">استفسار عن قطع غيار</option>
+        </select>
+        <input type="text" id="notes" placeholder="وصف مختصر للمشكلة أو القطعة المطلوبة">
+      </div>
+      <button class="btn" onclick="sendWhatsApp()">إرسال الطلب عبر واتساب ↗</button>
+    </div>
+
+    <footer>
+      ساعات العمل: السبت – الخميس (8:30 صباحاً – 6:30 مساءً) | عمّان، الأردن<br>
+      تصميم وتطوير: <a href="https://aburajab.me" style="color: var(--primary); text-decoration: none;">محمد رجب (aburajab.me)</a>
+    </footer>
+  </div>
+
+  <script>
+    function sendWhatsApp() {
+      const car = document.getElementById('carModel').value || 'غير محدد';
+      const service = document.getElementById('serviceType').value;
+      const notes = document.getElementById('notes').value || 'لا يوجد';
+      const msg = `مرحباً، أرغب بحجز موعد في المركز:\n- السيارة: ${car}\n- الخدمة: ${service}\n- ملاحظات: ${notes}`;
+      window.open(`https://wa.me/962797648133?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
