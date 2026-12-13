@@ -1,535 +1,2004 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمد رجب | تصميم وتطوير مواقع إلكترونية تفاعلية في عمّان</title>
-  <meta name="description" content="استوديو محمد رجب لتصميم وتطوير المواقع التفاعلية وصفحات الهبوط عالية التحويل في عمّان والأردن والوطن العربي." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #06070a;
-      --surface: rgba(255, 255, 255, 0.03);
-      --surface-hover: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-accent: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --success: #22c55e;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* Ambient Interactive Glow */
-    .cursor-glow {
-      position: fixed;
-      width: 520px;
-      height: 520px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.11) 0%, rgba(129, 140, 248, 0.05) 40%, transparent 70%);
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      z-index: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .grid-bg {
-      position: fixed;
-      inset: 0;
-      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at top, black 40%, transparent 80%);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(6, 7, 10, 0.78);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 74px;
-    }
-
-    .brand {
-      font-weight: 900;
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #04060b;
-      box-shadow: 0 8px 28px rgba(56, 189, 248, 0.25);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 34px rgba(56, 189, 248, 0.4);
-    }
-
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-ghost:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 96px 0 72px;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.75rem);
-      font-weight: 900;
-      line-height: 1.2;
-      max-width: 860px;
-      margin: 0 auto 20px;
-      background: linear-gradient(180deg, #ffffff 35%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: clamp(1.02rem, 2vw, 1.2rem);
-      max-width: 680px;
-      margin: 0 auto 36px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 780px;
-      margin: 56px auto 0;
-      padding: 22px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-
-    .stat h3 {
-      font-size: 1.6rem;
-      font-weight: 900;
-      color: var(--accent);
-    }
-
-    .stat span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* Sections */
-    section { padding: 80px 0; }
-
-    .section-head {
-      text-align: center;
-      margin-bottom: 52px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
-      font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* Portfolio Live Demos */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-accent);
-      background: var(--surface-hover);
-    }
-
-    .demo-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 8px;
-      background: rgba(34, 197, 94, 0.12);
-      color: var(--success);
-      margin-bottom: 14px;
-    }
-
-    .card h3 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 22px;
-    }
-
-    /* Pricing */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-    }
-
-    .price-card.featured {
-      border-color: var(--accent);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(255,255,255,0.02) 100%);
-    }
-
-    .price-amount {
-      font-size: 2.1rem;
-      font-weight: 900;
-      margin: 12px 0;
-      color: var(--text);
-    }
-
-    .price-amount small {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .features {
-      list-style: none;
-      margin: 20px 0 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .features li {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .features li::before {
-      content: "✓";
-      color: var(--accent);
-      font-weight: 900;
-    }
-
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .stats-bar { grid-template-columns: 1fr; gap: 18px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="grid-bg"></div>
-
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand"><span class="brand-dot"></span> محمد رجب | ABU RAJAB</a>
-      <ul class="nav-links">
-        <li><a href="#demos">نماذج حية</a></li>
-        <li><a href="#pricing">الباقات والأسعار</a></li>
-        <li><a href="#process">آلية العمل</a></li>
-      </ul>
-      <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A" target="_blank" class="btn btn-primary">تواصل واتساب</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="badge">استوديو تصميم وتطوير الويب التفاعلي — عمّان</div>
-        <h1>نحوّل نشاطك التجاري إلى تجربة رقمية فاخرة تجلب لك العملاء</h1>
-        <p>نصمم ونطور مواقع إلكترونية سريعة وتفاعلية عالية التباين للعيادات، المراكز، والشركات في الأردن والوطن العربي، مربوطة مباشرة بواتساب وخرائط جوجل ومحركات البحث.</p>
-        <div class="hero-actions">
-          <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A" target="_blank" class="btn btn-primary">اطلب موقعك الآن عبر واتساب</a>
-          <a href="#demos" class="btn btn-ghost">تصفح النماذج الحية ↓</a>
-        </div>
-
-        <div class="stats-bar reveal">
-          <div class="stat">
-            <h3>4 - 7 أيام</h3>
-            <span>سرعة التنفيذ والتسليم</span>
-          </div>
-          <div class="stat">
-            <h3>100%</h3>
-            <span>توافق كامل مع الهواتف</span>
-          </div>
-          <div class="stat">
-            <h3>+SEO</h3>
-            <span>تهيئة للظهور في نتائج جوجل</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="demos">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>نماذج أعمال حية وتفاعلية</h2>
-          <p>جرّب بنفسك سرعة التصفح ونظام الحجز الفوري المصمم لتحويل الزائر إلى عميل فعلي.</p>
-        </div>
-
-        <div class="grid-2">
-          <div class="card reveal">
-            <span class="demo-tag">● متاح للمعاينة الحية</span>
-            <h3>نموذج مركز صيانة وقطع سيارات</h3>
-            <p>واجهة داكنة عالية التباين تعرض خدمات الفحص، الصيانة الدورية، وقطع الغيار مع زر حجز موعد فوري عبر واتساب.</p>
-            <a href="https://aburajab.me/auto.html" target="_blank" class="btn btn-ghost">معاينة النموذج الحي ↗</a>
-          </div>
-
-          <div class="card reveal">
-            <span class="demo-tag">● متاح للمعاينة الحية</span>
-            <h3>نموذج عيادة طبية متخصصة</h3>
-            <p>تصميم طبي عصري يعرض التخصصات، الأطباء، ونظام حجز مواعيد تفاعلي يرسل تفاصيل الحجز مباشرة لواتساب العيادة.</p>
-            <a href="https://aburajab.me/clinic.html" target="_blank" class="btn btn-ghost">معاينة النموذج الحي ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>الباقات والأسعار المعتمدة</h2>
-          <p>أسعار واضحة وثابتة بدون أي تكاليف مخفية (حجز الدومين والاستضافة باسم العميل مباشرة).</p>
-        </div>
-
-        <div class="grid-3">
-          <div class="card price-card reveal">
-            <h3>باقة الأعمال المتكاملة</h3>
-            <p>مثالية للعيادات، مراكز الصيانة، والشركات الخدمية.</p>
-            <div class="price-amount">250 <small>دينار أردني</small></div>
-            <ul class="features">
-              <li>تصميم عصري سريع ومتجاوب 100% مع الهاتف</li>
-              <li>أزرار اتصال وحجز مباشر عبر واتساب</li>
-              <li>ربط الموقع بخرائط جوجل وتهيئة SEO</li>
-              <li>تسليم خلال 4 أيام عمل</li>
-            </ul>
-            <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9%20(250%20%D8%AF%D9%8A%D9%86%D8%A7%D8%B1)" target="_blank" class="btn btn-ghost" style="width:100%;">اطلب الباقة الآن</a>
-          </div>
-
-          <div class="card price-card featured reveal">
-            <span class="demo-tag">الأكثر طلباً للشركات</span>
-            <h3>باقة الاستوديو التفاعلي</h3>
-            <p>للشركات والعلامات التجارية الباحثة عن حضور بصري استثنائي.</p>
-            <div class="price-amount">550 <small>دينار أردني</small></div>
-            <ul class="features">
-              <li>هوية بصرية داكنة أو فاخرة مع حركات تفاعلية متقدمة</li>
-              <li>نماذج حجز ذكية أو حاسبة تسعير تفاعلية</li>
-              <li>تحسين سرعة الأداء وتهيئة محركات البحث المتقدمة</li>
-              <li>تسليم خلال 7 أيام عمل + تدريب على الإدارة</li>
-            </ul>
-            <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%88%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%20(550%20%D8%AF%D9%8A%D9%86%D8%A7%D8%B1)" target="_blank" class="btn btn-primary" style="width:100%;">اطلب باقة الاستوديو</a>
-          </div>
-
-          <div class="card price-card reveal">
-            <h3>باقة الرعاية والصيانة</h3>
-            <p>حافظ على سرعة موقعك وتحديث عروضك دون عناء تقني.</p>
-            <div class="price-amount">35 <small>دينار / شهرياً</small></div>
-            <ul class="features">
-              <li>تحديث النصوص والأسعار والصور دورياً</li>
-              <li>نسخ احتياطي ومراقبة استقرار الموقع</li>
-              <li>دعم فني مباشر وحل أي مشكلة طارئة</li>
-              <li>إلغاء مرن في أي وقت</li>
-            </ul>
-            <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9" target="_blank" class="btn btn-ghost" style="width:100%;">اشترك في الرعاية</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="process">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>كيف نبدأ العمل معاً؟</h2>
-          <p>خطوات عملية واضحة تضمن استلام موقعك بأعلى جودة.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card reveal">
-            <h3>1. تحديد الهدف والمحتوى</h3>
-            <p>نتواصل عبر واتساب لمدة 10 دقائق لفهم خدماتك، جمع شعارك، صور عملك، وأرقام التواصل.</p>
-          </div>
-          <div class="card reveal">
-            <h3>2. التصميم والبرمجة التفاعلية</h3>
-            <p>نبني الواجهة ونرسل لك رابط معاينة حية لتجربة الموقع على هاتفك وإبداء ملاحظاتك.</p>
-          </div>
-          <div class="card reveal">
-            <h3>3. الإطلاق والربط بجوجل</h3>
-            <p>نربط موقعك على نطاقك الرسمي ونجهزه للظهور في بحث جوجل وخرائط جوجل.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 محمد رجب — تطوير مواقع إلكترونية وحلول رقمية | عمّان، الأردن</p>
-    </div>
-  </footer>
-
-  <script>
-    // Interactive mouse glow
-    const glow = document.getElementById('cursorGlow');
-    window.addEventListener('mousemove', (e) => {
-      glow.style.left = e.clientX + 'px';
-      glow.style.top = e.clientY + 'px';
-    });
-
-    // Smooth scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>محمد رجب | استوديو تصميم وتطوير المواقع التفاعلية</title>
+    <meta name="description"
+        content="نحول فكرتك إلى واقع رقمي متكامل؛ نصمم ونبرمج مواقع إلكترونية تفاعلية وسريعة تمنح عملاءك تجربة استخدام استثنائية وتعزز نمو أعمالك." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06070a;
+            --bg-secondary: #0c0f17;
+            --surface: rgba(255, 255, 255, 0.035);
+            --surface-solid: #10141f;
+            --surface-hover: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.1);
+            --border-accent: rgba(56, 189, 248, 0.5);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --success: #22c55e;
+            --header-bg: rgba(6, 7, 10, 0.84);
+            --grid-line: rgba(255, 255, 255, 0.03);
+            --glow-color: rgba(56, 189, 248, 0.15);
+            --shadow-card: 0 20px 45px rgba(0, 0, 0, 0.45);
+            --hero-grad: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
         }
-      });
-    }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
+        body.light-mode {
+            --bg: #ffffff;
+            --bg-secondary: #f8fafc;
+            --surface: #ffffff;
+            --surface-solid: #f1f5f9;
+            --surface-hover: #f8fafc;
+            --border: rgba(15, 23, 42, 0.11);
+            --border-accent: rgba(2, 132, 199, 0.45);
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0284c7;
+            --accent-2: #4f46e5;
+            --success: #16a34a;
+            --header-bg: rgba(255, 255, 255, 0.9);
+            --grid-line: rgba(15, 23, 42, 0.045);
+            --glow-color: rgba(2, 132, 199, 0.12);
+            --shadow-card: 0 14px 34px rgba(15, 23, 42, 0.07);
+            --hero-grad: linear-gradient(180deg, #0f172a 35%, #334155 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        html[dir="ltr"] body {
+            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+        }
+
+        /* Interactive Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 3.5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2), #22c55e);
+            transform-origin: right;
+            transform: scaleX(0);
+            z-index: 120;
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        html[dir="ltr"] .scroll-progress {
+            transform-origin: left;
+        }
+
+        /* Mouse-following Spotlight */
+        .cursor-glow {
+            position: fixed;
+            width: 560px;
+            height: 560px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow-color) 0%, rgba(129, 140, 248, 0.05) 45%, transparent 72%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            will-change: left, top;
+        }
+
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: radial-gradient(ellipse at top, black 45%, transparent 85%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border);
+            transition: background 0.35s ease;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 76px;
+            padding: 10px 0;
+            gap: 10px;
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--text);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 14px var(--accent);
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active-link {
+            color: var(--accent);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Fixed Button Sizing so Arabic/EN text never overflows */
+        .icon-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            height: 40px;
+            padding: 0 14px;
+            min-width: max-content;
+            white-space: nowrap;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: inherit;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-1px);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.94rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #ffffff;
+            box-shadow: 0 8px 26px rgba(56, 189, 248, 0.28);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(56, 189, 248, 0.42);
+        }
+
+        .btn-ghost {
+            background: var(--surface);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface-hover);
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 72px 0 64px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: var(--accent);
+            font-size: 0.84rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+            font-weight: 900;
+            line-height: 1.32;
+            margin-bottom: 18px;
+            background: var(--hero-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1.04rem;
+            margin-bottom: 28px;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .metric span {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        /* Interactive 3D Particle Canvas Showcase in Hero */
+        .hero-visual {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+            background: radial-gradient(circle at center, #0f172a 0%, #050811 100%);
+            aspect-ratio: 16 / 11;
+        }
+
+        #heroCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .floating-pill {
+            position: absolute;
+            backdrop-filter: blur(14px);
+            background: rgba(15, 23, 42, 0.82);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 9px 15px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: floatY 4s ease-in-out infinite;
+        }
+
+        .pill-top {
+            top: 16px;
+            right: 16px;
+        }
+
+        .pill-bottom {
+            bottom: 16px;
+            left: 16px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatY {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        /* Interactive Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px) scale(0.98);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Sections */
+        section {
+            padding: 76px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.7rem, 3.3vw, 2.35rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 34px;
+        }
+
+        .tab-btn {
+            padding: 9px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            transform-style: preserve-3d;
+        }
+
+        .project-card:hover {
+            border-color: var(--border-accent);
+        }
+
+        .media-wrap {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+            background: var(--surface-solid);
+        }
+
+        .media-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .project-card:hover .media-wrap img {
+            transform: scale(1.06);
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #4ade80;
+            backdrop-filter: blur(8px);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            z-index: 2;
+        }
+
+        .badge-3d {
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .badge-upcoming {
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .project-body {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-body h3 {
+            font-size: 1.22rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .project-body p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .tech-tags span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        /* Success & High Quality Videos Section */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 24px;
+        }
+
+        .video-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .video-card video {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+
+        .video-info {
+            padding: 20px 22px;
+        }
+
+        .video-info h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .video-info p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Arcade Game Section */
+        .lab-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .game-wrapper {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid var(--border-accent);
+            background: #050811;
+            box-shadow: 0 12px 34px rgba(56, 189, 248, 0.18);
+        }
+
+        #arcadeCanvas {
+            width: 100%;
+            height: 360px;
+            display: block;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .game-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            background: #0b1120;
+            color: #f8fafc;
+            font-size: 0.86rem;
+            font-weight: 800;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .game-overlay {
+            position: absolute;
+            inset: 42px 0 0 0;
+            background: rgba(5, 8, 17, 0.84);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .game-overlay.hidden {
+            display: none;
+        }
+
+        /* Interactive Features Customizer (No Prices) */
+        .customizer-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .features-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .feat-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--surface-solid);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .feat-chip:hover {
+            border-color: var(--border-accent);
+        }
+
+        .feat-chip.selected {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent);
+        }
+
+        .feat-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 1.5px solid var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        .feat-chip.selected .feat-check {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .customizer-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 24px;
+            border-radius: 18px;
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+        }
+
+        /* Packages (Lite, Standard, Pro - No Prices) */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .pkg-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pkg-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-accent);
+        }
+
+        .pkg-card.featured {
+            border: 2px solid var(--accent);
+        }
+
+        .pkg-tier {
+            font-size: 1.45rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .features {
+            list-style: none;
+            margin: 18px 0 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            flex: 1;
+        }
+
+        .features li {
+            font-size: 0.92rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: 900;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            max-width: 560px;
+            width: 100%;
+            padding: 28px;
+            color: var(--text);
+            position: relative;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 36px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+
+            .hero-grid,
+            .lab-box {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand {
+                font-size: 0.98rem;
+            }
+
+            .icon-btn {
+                padding: 0 10px;
+                font-size: 0.8rem;
+            }
+
+            .nav-whatsapp-btn {
+                padding: 9px 12px !important;
+                font-size: 0.8rem !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="grid-bg"></div>
+
+    <header>
+        <div class="container nav">
+            <a href="#" class="brand"><span class="brand-dot"></span> <span data-i18n="brandName">محمد رجب | ABU
+                    RAJAB</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#work" data-i18n="navWork">أنواع المواقع</a></li>
+                <li><a href="#videos" data-i18n="navVideos">فيديوهات الجودة والنجاح</a></li>
+                <li><a href="#lab" data-i18n="navLab">اللعبة التفاعلية</a></li>
+                <li><a href="#features-builder" data-i18n="navFeatures">إضافات الموقع</a></li>
+                <li><a href="#packages" data-i18n="navPackages">الباقات</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="icon-btn" id="themeToggle" title="تبديل الوضع النهاري / الليلي">☀️
+                    <span>نهاري</span></button>
+                <button class="icon-btn" id="langToggle" title="Switch Language">🌐 EN</button>
+                <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A"
+                    target="_blank" class="btn btn-primary nav-whatsapp-btn"
+                    style="padding: 9px 16px; font-size:0.86rem;" data-i18n="navWhatsapp">واتساب</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="reveal in-view">
+                    <div class="badge" data-i18n="heroBadge">⚡ استوديو تطوير الويب والتجارب التفاعلية — عمّان</div>
+                    <h1 data-i18n="heroTitle">نحول فكرتك إلى واقع رقمي متكامل؛ نصمم ونبرمج مواقع إلكترونية تفاعلية
+                        وسريعة تمنح عملاءك تجربة استخدام استثنائية وتعزز نمو أعمالك.</h1>
+                    <p data-i18n="heroDesc">نبني كافة أنواع المواقع والمنصات الرقمية من المتاجر الإلكترونية والعيادات
+                        الطبية إلى مواقع الجيم، المحاماة، ومنصات السياحة والحجوزات المتكاملة.</p>
+                    <div class="hero-actions">
+                        <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A8%D8%AF%D8%A1%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A"
+                            target="_blank" class="btn btn-primary" data-i18n="heroCta1">ابدأ مشروعك الآن ↗</a>
+                        <a href="#lab" class="btn btn-ghost" data-i18n="heroCta2">جرّب اللعبة التفاعلية 🎮</a>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="metric"><strong>100%</strong><span data-i18n="m1">توافق مع الهواتف</span></div>
+                        <div class="metric"><strong>60fps</strong><span data-i18n="m2">حركات وتفاعل سلس</span></div>
+                        <div class="metric"><strong>AR / EN</strong><span data-i18n="m3">مواقع متعددة اللغات</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual tilt-card parallax-box">
+                    <canvas id="heroCanvas"></canvas>
+                    <div class="floating-pill pill-top">● <span data-i18n="pill1">شبكة تفاعلية ثلاثية الأبعاد</span>
+                    </div>
+                    <div class="floating-pill pill-bottom">🚀 <span data-i18n="pill2">حرّك الماوس أو المس الشاشة
+                            للتفاعل</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- All Website Types Showcase -->
+        <section id="work" class="reveal">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-i18n="workTitle">نبني جميع أنواع المواقع ولكل القطاعات</h2>
+                    <p data-i18n="workSub">استكشف حلولنا المتخصصة لكل مجال عمل، وجرّب النماذج الحية المصممة بأعلى معايير
+                        الأداء.</p>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-filter="all" data-i18n="fAll">جميع المجالات</button>
+                    <button class="tab-btn" data-filter="service" data-i18n="fService">عيادات وصيانة وجيم</button>
+                    <button class="tab-btn" data-filter="commerce" data-i18n="fCommerce">متاجر إلكترونية وسياحة</button>
+                    <button class="tab-btn" data-filter="corporate" data-i18n="fCorp">مؤسسات قانونية وتقنية 3D</button>
+                </div>
+
+                <div class="portfolio-grid">
+                    <!-- 1. Auto Repair Center (Live) -->
+                    <div class="project-card tilt-card" data-category="service">
+                        <div class="media-wrap">
+                            <span class="live-badge" data-i18n="liveBadge">● نموذج حي</span>
+                            <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=900&q=85"
+                                alt="ورشة صيانة سيارات" />
+                        </div>
+                        <div class="project-body">
+                            <h3 data-i18n="p1Title">مركز صيانة وقطع سيارات</h3>
+                            <p data-i18n="p1Desc">واجهة عالية التباين لعرض خدمات الفحص والصيانة وقطع الغيار مع حجز فوري
+                                عبر واتساب وخرائط جوجل.</p>
+                            <div class="tech-tags"><span>HTML5</span><span>CSS3</span><span>WhatsApp API</span></div>
+                            <a href="https://aburajab.me/auto.html" target="_blank" class="btn btn-primary"
+                                style="width:100%;" data-i18n="btnLive">معاينة النموذج الحي ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- 2. Medical Consultations & Clinic (Live) -->
+                    <div class="project-card tilt-card" data-category="service">
+                        <div class="media-wrap">
+                            <span class="live-badge" data-i18n="liveBadge">● نموذج حي</span>
+                            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85"
+                                alt="حجز استشارات طبية" />
+                        </div>
+                        <div class="project-body">
+                            <h3 data-i18n="p2Title">موقع لحجز استشارات طبية</h3>
+                            <p data-i18n="p2Desc">منصة طبية متكاملة لعرض التخصصات والأطباء مع نظام حجز مواعيد واستشارات
+                                تفاعلي يرسل البيانات مباشرة.</p>
+                            <div class="tech-tags"><span>Medical Booking</span><span>Interactive
+                                    Filter</span><span>RTL/LTR</span></div>
+                            <a href="https://aburajab.me/clinic.html" target="_blank" class="btn btn-primary"
+                                style="width:100%;" data-i18n="btnLive">معاينة النموذج الحي ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- 3. E-Commerce Store -->
+                    <div class="project-card tilt-card" data-category="commerce">
+                        <div class="media-wrap">
+                            <span class="live-badge badge-upcoming" data-i18n="customBadge">★ حل متكامل</span>
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85"
+                                alt="متجر إلكتروني E-Commerce" />
+                        </div>
+                        <div class="project-body">
+                            <h3 data-i18n="p3Title">متجر إلكتروني (E-Commerce)</h3>
+                            <p data-i18n="p3Desc">متجر احترافي لعرض المنتجات بسلة مشتريات ذكية، تصنيفات متعددة، كوبونات
+                                خصم، وإتمام الطلب بسهولة.</p>
+                            <div class="tech-tags"><span>E-Commerce</span><span>Smart Cart</span><span>Fast
+                                    Checkout</span></div>
+                            <button class="btn btn-ghost" style="width:100%;" onclick="openSpecsModal('ecommerce')"
+                                data-i18n="btnDetails">تفاصيل التنفيذ والطلب</button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Gym & Fitness Club -->
+                    <div class="project-card tilt-card" data-category="service">
+                        <div class="media-wrap">
+                            <span class="live-badge badge-upcoming" data-i18n="customBadge">★ حل متكامل</span>
+                            <img src="https://images.unsplash.com/photo-1536922246289-88c42f957773?auto=format&fit=crop&w=900&q=85"
+                                alt="موقع جيم ونادي رياضي" />
+                        </div>
+                        <div class="project-body">
+                            <h3 data-i18n="p4Title">موقع جيم ونادي رياضي (Gym)</h3>
+                            <p data-i18n="p4Desc">تصميم رياضي حماسي يعرض جداول الحصص التدريبية، المدربين، الاشتراكات،
+                                وحاسبة كتلة الجسم BMI تفاعلية.</p>
+                            <div class="tech-tags"><span>Fitness UI</span><span>Class Schedule</span><span>BMI
+                                    Calculator</span></div>
+                            <button class="btn btn-ghost" style="width:100%;" onclick="openSpecsModal('gym')"
+                                data-i18n="btnDetails">تفاصيل التنفيذ والطلب</button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Law Firm & Legal Consultations -->
+                    <div class="project-card tilt-card" data-category="corporate">
+                        <div class="media-wrap">
+                            <span class="live-badge badge-upcoming" data-i18n="customBadge">★ حل متكامل</span>
+                            <img src="https://images.unsplash.com/photo-1613264520739-c2eb038e8404?auto=format&fit=crop&w=900&q=85"
+                                alt="مؤسسة قانونية للمحاماة" />
+                        </div>
+                        <div class="project-body">
+                            <h3 data-i18n="p5Title">مؤسسة قانونية للمحاماة والاستشارات</h3>
+                            <p data-i18n="p5Desc">هوية رقمية رصينة تعكس الثقة والاحترافية، تعرض مجالات الممارسة
+                                القانونية مع نموذج حجز استشارة قانونية سرية.</p>
+                            <div class="tech-tags"><span>Law Firm</span><span>Legal Booking</span><span>Corporate
+                                    Trust</span></div>
+                            <button class="btn btn-ghost" style="width:100%;" onclick="openSpecsModal('law')"
+                                data-i18n="btnDetails">تفاصيل التنفيذ والطلب</button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Tourism & Bookings Platform -->
+                    <div class="project-card tilt-card" data-category="commerce">
+                        <div class="media-wrap">
+                            <span class="live-badge badge-upcoming" data-i18n="customBadge">★ منصة متكاملة</span>
+                            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85"
+                                alt="منصة سياحة وحجوزات" />
+                        </div>
+                        <div class="project-body">
+                            <h3 data-i18n="p6Title">منصة ويب متكاملة للسياحة والحجوزات</h3>
+                            <p data-i18n="p6Desc">منصة سياحية تفاعلية لاستكشاف الوجهات والرحلات والفنادق مع محرك بحث ذكي
+                                وتأكيد الحجوزات الفورية.</p>
+                            <div class="tech-tags"><span>Tourism Platform</span><span>Booking
+                                    Engine</span><span>Multi-Language</span></div>
+                            <button class="btn btn-ghost" style="width:100%;" onclick="openSpecsModal('tourism')"
+                                data-i18n="btnDetails">تفاصيل التنفيذ والطلب</button>
+                        </div>
+                    </div>
+
+                    <!-- 7. Tech & 3D Interactive Websites -->
+                    <div class="project-card tilt-card" data-category="corporate">
+                        <div class="media-wrap">
+                            <span class="live-badge badge-3d" data-i18n="badge3d">◆ تصميم 3D تفاعلي</span>
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=85"
+                                alt="تصميم مواقع 3D وتقنية" />
+                        </div>
+                        <div class="project-body">
+                            <h3 data-i18n="p7Title">مواقع الشركات التقنية والـ 3D</h3>
+                            <p data-i18n="p7Desc">واجهات مستقبلية عالية التباين مع رسوميات ثلاثية الأبعاد وحركات تمرير
+                                متقدمة للشركات الناشئة والتطبيقات.</p>
+                            <div class="tech-tags"><span>3D Visuals</span><span>Dark UI</span><span>Interactive
+                                    Motion</span></div>
+                            <button class="btn btn-ghost" style="width:100%;" onclick="openSpecsModal('tech3d')"
+                                data-i18n="btnDetails">تفاصيل التنفيذ والطلب</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success & High-Quality Videos Section -->
+        <section id="videos" class="reveal">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-i18n="vidTitle">فيديوهات الجودة العالية والنجاح الرقمي</h2>
+                    <p data-i18n="vidSub">نركز في كل مشروع على السرعة الفائقة، الدقة البصرية، وبناء تجربة رقمية ترفع من
+                        قيمة علامتك التجارية.</p>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-card tilt-card">
+                        <video controls playsinline preload="metadata"
+                            poster="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80">
+                            <source
+                                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                                type="video/mp4">
+                        </video>
+                        <div class="video-info">
+                            <h3 data-i18n="v1Title">أداء فائق وسرعة استجابة عالية</h3>
+                            <p data-i18n="v1Desc">نبرمج المواقع بأكواد نظيفة خالية من التعقيد لتعمل بسلاسة تامة على كافة
+                                الهواتف والشاشات.</p>
+                        </div>
+                    </div>
+
+                    <div class="video-card tilt-card">
+                        <video controls playsinline preload="metadata"
+                            poster="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80">
+                            <source
+                                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+                                type="video/mp4">
+                        </video>
+                        <div class="video-info">
+                            <h3 data-i18n="v2Title">تصميم بصري يصنع النجاح التجاري</h3>
+                            <p data-i18n="v2Desc">كل عنصر في الموقع مصمم بعناية لجذب انتباه الزائر وتحويله إلى عميل دائم
+                                لنشاطك التجاري.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Arcade Mini-Game Section (Slower & Smoother) -->
+        <section id="lab" class="reveal">
+            <div class="container">
+                <div class="lab-box">
+                    <div>
+                        <div class="badge" data-i18n="labBadge">🎮 مختبر البرمجة التفاعلية</div>
+                        <h2 style="font-size:1.85rem; font-weight:900; margin-bottom:12px;" data-i18n="labTitle">اختبر
+                            قدراتنا البرمجية: لعبة صائد الطاقة</h2>
+                        <p style="color:var(--muted); margin-bottom:20px;" data-i18n="labDesc">هذه اللعبة مبرمجة بالكامل
+                            بلغة JavaScript و HTML5 Canvas بدون أي مكتبات خارجية، لتثبت لك قدرتنا على بناء تجارب تفاعلية
+                            وألعاب تسويقية مخصصة تزيد بقاء الزوار في موقعك.</p>
+                        <ul class="features" style="margin-bottom:22px;">
+                            <li data-i18n="labTip1">حرّك المنصة بالماوس، أو باللمس على الهاتف، أو بالأسهم</li>
+                            <li data-i18n="labTip2">التقط الكرات الزرقاء والذهبية وتجنب الكرات الحمراء</li>
+                            <li data-i18n="labTip3">سرعة متوازنة وسلسة مع حفظ أعلى نتيجة في جهازك</li>
+                        </ul>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-primary" id="startGameBtn" data-i18n="btnPlay">ابدأ اللعب الآن
+                                ▶</button>
+                            <button class="icon-btn" id="soundToggle">🔊 <span>الصوت مفعّل</span></button>
+                        </div>
+                    </div>
+
+                    <div class="game-wrapper">
+                        <div class="game-hud">
+                            <span><span data-i18n="hudScore">النقاط</span>: <strong id="scoreVal"
+                                    style="color:#38bdf8;">0</strong></span>
+                            <span><span data-i18n="hudBest">الأعلى</span>: <strong id="bestVal"
+                                    style="color:#fbbf24;">0</strong></span>
+                            <span><span data-i18n="hudLives">المحاولات</span>: <strong id="livesVal"
+                                    style="color:#4ade80;">❤️❤️❤️</strong></span>
+                        </div>
+                        <canvas id="arcadeCanvas" width="520" height="360"></canvas>
+                        <div class="game-overlay" id="gameOverlay">
+                            <h3 style="font-size:1.4rem; margin-bottom:8px;" id="overlayTitle" data-i18n="gameReady">
+                                جاهز للتحدي؟</h3>
+                            <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:18px;" id="overlaySub"
+                                data-i18n="gameSub">اجمع أكبر عدد من نقاط الطاقة الرقمية!</p>
+                            <button class="btn btn-primary" id="overlayStartBtn" data-i18n="btnPlay">ابدأ اللعب الآن
+                                ▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Extensive Website Add-ons & Features Builder (No Prices) -->
+        <section id="features-builder" class="reveal">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-i18n="featTitle">اختر الإضافات والميزات التي تريدها في موقعك</h2>
+                    <p data-i18n="featSub">نوفّر لك مكتبة ضخمة من الخصائص البرمجية والتفاعلية؛ حدد ما يناسب مشروعك
+                        وأرسله لنا مباشرة.</p>
+                </div>
+
+                <div class="customizer-box">
+                    <div class="features-selector-grid" id="featuresGrid">
+                        <div class="feat-chip selected" data-ar="تصميم متجاوب 100% مع الجوال"
+                            data-en="100% Mobile Responsive Design">
+                            <span class="feat-check">✓</span><span data-i18n="f1">تصميم متجاوب 100% مع الجوال</span>
+                        </div>
+                        <div class="feat-chip selected" data-ar="أزرار اتصال وحجز مباشر عبر واتساب"
+                            data-en="Direct WhatsApp Booking & Chat">
+                            <span class="feat-check">✓</span><span data-i18n="f2">أزرار اتصال وحجز مباشر عبر
+                                واتساب</span>
+                        </div>
+                        <div class="feat-chip" data-ar="وضع نهاري وليلي (Light / Dark Mode)"
+                            data-en="Day & Night Mode Switcher">
+                            <span class="feat-check">✓</span><span data-i18n="f3">وضع نهاري وليلي (Light / Dark)</span>
+                        </div>
+                        <div class="feat-chip" data-ar="تعدد اللغات (عربي / إنجليزي)"
+                            data-en="Bilingual Support (AR / EN)">
+                            <span class="feat-check">✓</span><span data-i18n="f4">تعدد اللغات (عربي / إنجليزي)</span>
+                        </div>
+                        <div class="feat-chip" data-ar="نظام حجز مواعيد واستشارات ذكي"
+                            data-en="Smart Appointment Booking System">
+                            <span class="feat-check">✓</span><span data-i18n="f5">نظام حجز مواعيد واستشارات ذكي</span>
+                        </div>
+                        <div class="feat-chip" data-ar="متجر إلكتروني وسلة مشتريات" data-en="E-Commerce Store & Cart">
+                            <span class="feat-check">✓</span><span data-i18n="f6">متجر إلكتروني وسلة مشتريات</span>
+                        </div>
+                        <div class="feat-chip" data-ar="بوابات دفع إلكتروني أو الدفع عند الاستلام"
+                            data-en="Online Payment & COD Integration">
+                            <span class="feat-check">✓</span><span data-i18n="f7">بوابات دفع إلكتروني أو عند
+                                الاستلام</span>
+                        </div>
+                        <div class="feat-chip" data-ar="ربط خرائط جوجل وتحديد الفروع"
+                            data-en="Google Maps & Branch Locator">
+                            <span class="feat-check">✓</span><span data-i18n="f8">ربط خرائط جوجل وتحديد الفروع</span>
+                        </div>
+                        <div class="feat-chip" data-ar="تهيئة الظهور في محركات البحث (SEO)"
+                            data-en="Search Engine Optimization (SEO)">
+                            <span class="feat-check">✓</span><span data-i18n="f9">تهيئة الظهور في محركات البحث
+                                SEO</span>
+                        </div>
+                        <div class="feat-chip" data-ar="حركات Scroll تفاعلية وعناصر 3D"
+                            data-en="Interactive Scroll & 3D Elements">
+                            <span class="feat-check">✓</span><span data-i18n="f10">حركات Scroll تفاعلية وعناصر 3D</span>
+                        </div>
+                        <div class="feat-chip" data-ar="لوحة تحكم لإدارة المحتوى والمنتجات"
+                            data-en="Admin Dashboard & CMS">
+                            <span class="feat-check">✓</span><span data-i18n="f11">لوحة تحكم لإدارة المحتوى
+                                والمنتجات</span>
+                        </div>
+                        <div class="feat-chip" data-ar="منيو رقمي وباركود QR للمطاعم" data-en="Digital QR Menu System">
+                            <span class="feat-check">✓</span><span data-i18n="f12">منيو رقمي وباركود QR للمطاعم</span>
+                        </div>
+                        <div class="feat-chip" data-ar="حاسبات تفاعلية مخصصة للعملاء"
+                            data-en="Custom Interactive Calculators">
+                            <span class="feat-check">✓</span><span data-i18n="f13">حاسبات تفاعلية مخصصة للعملاء</span>
+                        </div>
+                        <div class="feat-chip" data-ar="معرض صور وفيديو عالي الجودة" data-en="HD Photo & Video Gallery">
+                            <span class="feat-check">✓</span><span data-i18n="f14">معرض صور وفيديو عالي الجودة</span>
+                        </div>
+                        <div class="feat-chip" data-ar="قسم آراء وتقييمات العملاء"
+                            data-en="Customer Reviews & Testimonials">
+                            <span class="feat-check">✓</span><span data-i18n="f15">قسم آراء وتقييمات العملاء</span>
+                        </div>
+                        <div class="feat-chip" data-ar="ربط تتبع الإعلانات (Meta & Google Pixel)"
+                            data-en="Analytics & Ad Pixels Integration">
+                            <span class="feat-check">✓</span><span data-i18n="f16">ربط تتبع الإعلانات وتحليل
+                                الزوار</span>
+                        </div>
+                    </div>
+
+                    <div class="customizer-bar">
+                        <div>
+                            <strong style="font-size:1.05rem;" data-i18n="selectedCountLabel">عدد الميزات المختارة
+                                لموقعك:</strong>
+                            <span id="selectedCountBadge"
+                                style="color:var(--accent); font-weight:900; font-size:1.25rem; margin:0 8px;">2</span>
+                            <p id="selectedListPreview" style="color:var(--muted); font-size:0.86rem; margin-top:4px;">
+                                تصميم متجاوب 100% مع الجوال • أزرار اتصال وحجز مباشر عبر واتساب</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="sendFeaturesRequest()" data-i18n="btnSendFeatures">أرسل
+                            هذه الميزات عبر واتساب ↗</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages (Lite, Standard, Pro - Without Prices) -->
+        <section id="packages" class="reveal">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-i18n="pkgSectionTitle">باقات التصميم والتطوير</h2>
+                    <p data-i18n="pkgSectionSub">اختر الباقة المناسبة لحجم مشروعك وتواصل معنا لتفصيلها حسب احتياجك.</p>
+                </div>
+
+                <div class="grid-3">
+                    <!-- Lite Package -->
+                    <div class="pkg-card tilt-card">
+                        <div class="pkg-tier" data-i18n="pkg1Name">باقة خفيفة</div>
+                        <p style="color:var(--muted); font-size:0.9rem;" data-i18n="pkg1Desc">انطلاقة سريعة وعملية
+                            للأعمال الناشئة والمشاريع الفردية.</p>
+                        <ul class="features">
+                            <li data-i18n="pkg1F1">صفحة هبوط عصرية متجاوبة 100% مع الهاتف</li>
+                            <li data-i18n="pkg1F2">عرض الخدمات الأساسية ومعلومات التواصل</li>
+                            <li data-i18n="pkg1F3">زر تواصل مباشر عبر واتساب والاتصال الهاتفي</li>
+                            <li data-i18n="pkg1F4">سرعة تحميل عالية وتجربة تصفح نظيفة</li>
+                        </ul>
+                        <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20(%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AE%D9%81%D9%8A%D9%81%D8%A9)"
+                            target="_blank" class="btn btn-ghost" style="width:100%;" data-i18n="btnPkgOrder">اطلب
+                            الباقة الخفيفة</a>
+                    </div>
+
+                    <!-- Standard Package -->
+                    <div class="pkg-card featured tilt-card">
+                        <div class="badge" style="width:max-content; margin-bottom:10px;" data-i18n="mostPopular">الأكثر
+                            طلباً</div>
+                        <div class="pkg-tier" data-i18n="pkg2Name">باقة عادية</div>
+                        <p style="color:var(--muted); font-size:0.9rem;" data-i18n="pkg2Desc">متكاملة للعيادات، المراكز،
+                            المتاجر، والشركات الخدمية.</p>
+                        <ul class="features">
+                            <li data-i18n="pkg2F1">موقع متعدد الأقسام بتصميم تفاعلي جذاب</li>
+                            <li data-i18n="pkg2F2">نظام حجز مواعيد أو نموذج طلبات ذكي</li>
+                            <li data-i18n="pkg2F3">ربط خرائط جوجل وتهيئة محركات البحث SEO</li>
+                            <li data-i18n="pkg2F4">معرض أعمال وصور وفيديو عالي الجودة</li>
+                        </ul>
+                        <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20(%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9)"
+                            target="_blank" class="btn btn-primary" style="width:100%;" data-i18n="btnPkgOrder2">اطلب
+                            الباقة العادية</a>
+                    </div>
+
+                    <!-- Pro Package -->
+                    <div class="pkg-card tilt-card">
+                        <div class="pkg-tier" data-i18n="pkg3Name">باقة احترافية</div>
+                        <p style="color:var(--muted); font-size:0.9rem;" data-i18n="pkg3Desc">حلول برمجية وتفاعلية
+                            متقدمة للمنصات والمتاجر والشركات الكبرى.</p>
+                        <ul class="features">
+                            <li data-i18n="pkg3F1">تجربة استوديو كاملة (وضع نهاري/ليلي + لغتين AR/EN)</li>
+                            <li data-i18n="pkg3F2">حركات Scroll متقدمة وعناصر تفاعلية مخصصة</li>
+                            <li data-i18n="pkg3F3">متجر إلكتروني أو منصة حجوزات متكاملة</li>
+                            <li data-i18n="pkg3F4">دعم فني وصيانة وتطوير مستمر</li>
+                        </ul>
+                        <a href="https://wa.me/962797648133?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20(%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9)"
+                            target="_blank" class="btn btn-ghost" style="width:100%;" data-i18n="btnPkgOrder3">اطلب
+                            الباقة الاحترافية</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Specs Modal -->
+    <div class="modal" id="specsModal">
+        <div class="modal-box">
+            <h3 id="modalTitle" style="font-size:1.35rem; margin-bottom:10px;">تفاصيل المشروع</h3>
+            <p id="modalDesc" style="color:var(--muted); margin-bottom:20px;"></p>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button class="btn btn-ghost" onclick="closeSpecsModal()" data-i18n="btnClose">إغلاق</button>
+                <a id="modalWhatsappBtn" href="https://wa.me/962797648133" target="_blank" class="btn btn-primary"
+                    data-i18n="btnRequestSimilar">اطلب هذا الموقع الآن ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p data-i18n="footerText">© 2026 محمد رجب (aburajab.me) — تصميم وتطوير مواقع إلكترونية وحلول رقمية | عمّان،
+                الأردن</p>
+        </div>
+    </footer>
+
+    <script>
+        /* 1. Interactive Scroll Progress, Reveal & Parallax */
+        const scrollProgress = document.getElementById('scrollProgress');
+        const parallaxBoxes = document.querySelectorAll('.parallax-box');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = docHeight > 0 ? scrollTop / docHeight : 0;
+            scrollProgress.style.transform = `scaleX(${ratio})`;
+
+            parallaxBoxes.forEach(box => {
+                const offset = Math.min(28, scrollTop * 0.06);
+                box.style.transform = `translateY(${offset}px)`;
+            });
+        }, { passive: true });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* 2. Mouse & Touch Spotlight */
+        const glow = document.getElementById('cursorGlow');
+        function moveGlow(x, y) {
+            glow.style.left = x + 'px';
+            glow.style.top = y + 'px';
+        }
+        window.addEventListener('mousemove', e => moveGlow(e.clientX, e.clientY));
+        window.addEventListener('touchmove', e => {
+            if (e.touches[0]) moveGlow(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        /* 3. Interactive 3D Particle Network in Hero */
+        const heroCanvas = document.getElementById('heroCanvas');
+        const hCtx = heroCanvas.getContext('2d');
+        let hMouse = { x: -999, y: -999 };
+        const nodes = [];
+
+        function resizeHeroCanvas() {
+            const rect = heroCanvas.parentElement.getBoundingClientRect();
+            heroCanvas.width = rect.width;
+            heroCanvas.height = rect.height;
+        }
+        resizeHeroCanvas();
+        window.addEventListener('resize', resizeHeroCanvas);
+
+        for (let i = 0; i < 42; i++) {
+            nodes.push({
+                x: Math.random() * 500,
+                y: Math.random() * 350,
+                vx: (Math.random() - 0.5) * 0.7,
+                vy: (Math.random() - 0.5) * 0.7,
+                r: 2 + Math.random() * 2.5
+            });
+        }
+
+        heroCanvas.addEventListener('mousemove', e => {
+            const rect = heroCanvas.getBoundingClientRect();
+            hMouse.x = e.clientX - rect.left;
+            hMouse.y = e.clientY - rect.top;
+        });
+        heroCanvas.addEventListener('mouseleave', () => { hMouse.x = -999; hMouse.y = -999; });
+
+        let heroAnimationFrame = null;
+        function animateHeroCanvas() {
+            hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < 0 || n.x > heroCanvas.width) n.vx *= -1;
+                if (n.y < 0 || n.y > heroCanvas.height) n.vy *= -1;
+
+                const dxM = hMouse.x - n.x;
+                const dyM = hMouse.y - n.y;
+                const distM = Math.hypot(dxM, dyM);
+                if (distM < 130) {
+                    n.x -= dxM * 0.015;
+                    n.y -= dyM * 0.015;
+                }
+
+                hCtx.fillStyle = '#38bdf8';
+                hCtx.beginPath();
+                hCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                hCtx.fill();
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const n2 = nodes[j];
+                    const d = Math.hypot(n.x - n2.x, n.y - n2.y);
+                    if (d < 110) {
+                        hCtx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 110) * 0.35})`;
+                        hCtx.lineWidth = 1;
+                        hCtx.beginPath();
+                        hCtx.moveTo(n.x, n.y);
+                        hCtx.lineTo(n2.x, n2.y);
+                        hCtx.stroke();
+                    }
+                }
+            }
+            heroAnimationFrame = requestAnimationFrame(animateHeroCanvas);
+        }
+        function updateHeroAnimation() {
+            if (document.hidden) {
+                if (heroAnimationFrame !== null) {
+                    cancelAnimationFrame(heroAnimationFrame);
+                    heroAnimationFrame = null;
+                }
+            } else if (heroAnimationFrame === null) {
+                heroAnimationFrame = requestAnimationFrame(animateHeroCanvas);
+            }
+        }
+        document.addEventListener('visibilitychange', updateHeroAnimation);
+        updateHeroAnimation();
+
+        /* 4. 3D Card Tilt Effect */
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        /* 5. Day / Night Theme Toggle */
+        let currentLang = 'ar';
+        const themeToggle = document.getElementById('themeToggle');
+        let isLight = localStorage.getItem('theme') === 'light';
+
+        function applyTheme() {
+            document.body.classList.toggle('light-mode', isLight);
+            themeToggle.innerHTML = isLight
+                ? `🌙 <span>${currentLang === 'ar' ? 'ليلي' : 'Dark'}</span>`
+                : `☀️ <span>${currentLang === 'ar' ? 'نهاري' : 'Light'}</span>`;
+        }
+
+        themeToggle.addEventListener('click', () => {
+            isLight = !isLight;
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            applyTheme();
+        });
+
+        /* 6. Multi-Language (AR / EN) */
+        const i18n = {
+            ar: {
+                brandName: "محمد رجب | ABU RAJAB",
+                navWork: "أنواع المواقع",
+                navVideos: "فيديوهات الجودة والنجاح",
+                navLab: "اللعبة التفاعلية",
+                navFeatures: "إضافات الموقع",
+                navPackages: "الباقات",
+                navWhatsapp: "واتساب",
+                heroBadge: "⚡ استوديو تطوير الويب والتجارب التفاعلية — عمّان",
+                heroTitle: "نحول فكرتك إلى واقع رقمي متكامل؛ نصمم ونبرمج مواقع إلكترونية تفاعلية وسريعة تمنح عملاءك تجربة استخدام استثنائية وتعزز نمو أعمالك.",
+                heroDesc: "نبني كافة أنواع المواقع والمنصات الرقمية من المتاجر الإلكترونية والعيادات الطبية إلى مواقع الجيم، المحاماة، ومنصات السياحة والحجوزات المتكاملة.",
+                heroCta1: "ابدأ مشروعك الآن ↗",
+                heroCta2: "جرّب اللعبة التفاعلية 🎮",
+                m1: "توافق مع الهواتف",
+                m2: "حركات وتفاعل سلس",
+                m3: "مواقع متعددة اللغات",
+                pill1: "شبكة تفاعلية ثلاثية الأبعاد",
+                pill2: "حرّك الماوس أو المس الشاشة للتفاعل",
+                workTitle: "نبني جميع أنواع المواقع ولكل القطاعات",
+                workSub: "استكشف حلولنا المتخصصة لكل مجال عمل، وجرّب النماذج الحية المصممة بأعلى معايير الأداء.",
+                fAll: "جميع المجالات",
+                fService: "عيادات وصيانة وجيم",
+                fCommerce: "متاجر إلكترونية وسياحة",
+                fCorp: "مؤسسات قانونية وتقنية 3D",
+                liveBadge: "● نموذج حي",
+                customBadge: "★ حل متكامل",
+                badge3d: "◆ تصميم 3D تفاعلي",
+                p1Title: "مركز صيانة وقطع سيارات",
+                p1Desc: "واجهة عالية التباين لعرض خدمات الفحص والصيانة وقطع الغيار مع حجز فوري عبر واتساب وخرائط جوجل.",
+                p2Title: "موقع لحجز استشارات طبية",
+                p2Desc: "منصة طبية متكاملة لعرض التخصصات والأطباء مع نظام حجز مواعيد واستشارات تفاعلي يرسل البيانات مباشرة.",
+                p3Title: "متجر إلكتروني (E-Commerce)",
+                p3Desc: "متجر احترافي لعرض المنتجات بسلة مشتريات ذكية، تصنيفات متعددة، كوبونات خصم، وإتمام الطلب بسهولة.",
+                p4Title: "موقع جيم ونادي رياضي (Gym)",
+                p4Desc: "تصميم رياضي حماسي يعرض جداول الحصص التدريبية، المدربين، الاشتراكات، وحاسبة كتلة الجسم BMI تفاعلية.",
+                p5Title: "مؤسسة قانونية للمحاماة والاستشارات",
+                p5Desc: "هوية رقمية رصينة تعكس الثقة والاحترافية، تعرض مجالات الممارسة القانونية مع نموذج حجز استشارة قانونية سرية.",
+                p6Title: "منصة ويب متكاملة للسياحة والحجوزات",
+                p6Desc: "منصة سياحية تفاعلية لاستكشاف الوجهات والرحلات والفنادق مع محرك بحث ذكي وتأكيد الحجوزات الفورية.",
+                p7Title: "مواقع الشركات التقنية والـ 3D",
+                p7Desc: "واجهات مستقبلية عالية التباين مع رسوميات ثلاثية الأبعاد وحركات تمرير متقدمة للشركات الناشئة والتطبيقات.",
+                btnLive: "معاينة النموذج الحي ↗",
+                btnDetails: "تفاصيل التنفيذ والطلب",
+                vidTitle: "فيديوهات الجودة العالية والنجاح الرقمي",
+                vidSub: "نركز في كل مشروع على السرعة الفائقة، الدقة البصرية، وبناء تجربة رقمية ترفع من قيمة علامتك التجارية.",
+                v1Title: "أداء فائق وسرعة استجابة عالية",
+                v1Desc: "نبرمج المواقع بأكواد نظيفة خالية من التعقيد لتعمل بسلاسة تامة على كافة الهواتف والشاشات.",
+                v2Title: "تصميم بصري يصنع النجاح التجاري",
+                v2Desc: "كل عنصر في الموقع مصمم بعناية لجذب انتباه الزائر وتحويله إلى عميل دائم لنشاطك التجاري.",
+                labBadge: "🎮 مختبر البرمجة التفاعلية",
+                labTitle: "اختبر قدراتنا البرمجية: لعبة صائد الطاقة",
+                labDesc: "هذه اللعبة مبرمجة بالكامل بلغة JavaScript و HTML5 Canvas بدون أي مكتبات خارجية، لتثبت لك قدرتنا على بناء تجارب تفاعلية وألعاب تسويقية مخصصة تزيد بقاء الزوار في موقعك.",
+                labTip1: "حرّك المنصة بالماوس، أو باللمس على الهاتف، أو بالأسهم",
+                labTip2: "التقط الكرات الزرقاء والذهبية وتجنب الكرات الحمراء",
+                labTip3: "سرعة متوازنة وسلسة مع حفظ أعلى نتيجة في جهازك",
+                btnPlay: "ابدأ اللعب الآن ▶",
+                hudScore: "النقاط",
+                hudBest: "الأعلى",
+                hudLives: "المحاولات",
+                gameReady: "جاهز للتحدي؟",
+                gameSub: "اجمع أكبر عدد من نقاط الطاقة الرقمية!",
+                featTitle: "اختر الإضافات والميزات التي تريدها في موقعك",
+                featSub: "نوفّر لك مكتبة ضخمة من الخصائص البرمجية والتفاعلية؛ حدد ما يناسب مشروعك وأرسله لنا مباشرة.",
+                f1: "تصميم متجاوب 100% مع الجوال",
+                f2: "أزرار اتصال وحجز مباشر عبر واتساب",
+                f3: "وضع نهاري وليلي (Light / Dark)",
+                f4: "تعدد اللغات (عربي / إنجليزي)",
+                f5: "نظام حجز مواعيد واستشارات ذكي",
+                f6: "متجر إلكتروني وسلة مشتريات",
+                f7: "بوابات دفع إلكتروني أو عند الاستلام",
+                f8: "ربط خرائط جوجل وتحديد الفروع",
+                f9: "تهيئة الظهور في محركات البحث SEO",
+                f10: "حركات Scroll تفاعلية وعناصر 3D",
+                f11: "لوحة تحكم لإدارة المحتوى والمنتجات",
+                f12: "منيو رقمي وباركود QR للمطاعم",
+                f13: "حاسبات تفاعلية مخصصة للعملاء",
+                f14: "معرض صور وفيديو عالي الجودة",
+                f15: "قسم آراء وتقييمات العملاء",
+                f16: "ربط تتبع الإعلانات وتحليل الزوار",
+                selectedCountLabel: "عدد الميزات المختارة لموقعك:",
+                btnSendFeatures: "أرسل هذه الميزات عبر واتساب ↗",
+                pkgSectionTitle: "باقات التصميم والتطوير",
+                pkgSectionSub: "اختر الباقة المناسبة لحجم مشروعك وتواصل معنا لتفصيلها حسب احتياجك.",
+                pkg1Name: "باقة خفيفة",
+                pkg1Desc: "انطلاقة سريعة وعملية للأعمال الناشئة والمشاريع الفردية.",
+                pkg1F1: "صفحة هبوط عصرية متجاوبة 100% مع الهاتف",
+                pkg1F2: "عرض الخدمات الأساسية ومعلومات التواصل",
+                pkg1F3: "زر تواصل مباشر عبر واتساب والاتصال الهاتفي",
+                pkg1F4: "سرعة تحميل عالية وتجربة تصفح نظيفة",
+                mostPopular: "الأكثر طلباً",
+                pkg2Name: "باقة عادية",
+                pkg2Desc: "متكاملة للعيادات، المراكز، المتاجر، والشركات الخدمية.",
+                pkg2F1: "موقع متعدد الأقسام بتصميم تفاعلي جذاب",
+                pkg2F2: "نظام حجز مواعيد أو نموذج طلبات ذكي",
+                pkg2F3: "ربط خرائط جوجل وتهيئة محركات البحث SEO",
+                pkg2F4: "معرض أعمال وصور وفيديو عالي الجودة",
+                pkg3Name: "باقة احترافية",
+                pkg3Desc: "حلول برمجية وتفاعلية متقدمة للمنصات والمتاجر والشركات الكبرى.",
+                pkg3F1: "تجربة استوديو كاملة (وضع نهاري/ليلي + لغتين AR/EN)",
+                pkg3F2: "حركات Scroll متقدمة وعناصر تفاعلية مخصصة",
+                pkg3F3: "متجر إلكتروني أو منصة حجوزات متكاملة",
+                pkg3F4: "دعم فني وصيانة وتطوير مستمر",
+                btnPkgOrder: "اطلب الباقة الخفيفة",
+                btnPkgOrder2: "اطلب الباقة العادية",
+                btnPkgOrder3: "اطلب الباقة الاحترافية",
+                btnClose: "إغلاق",
+                btnRequestSimilar: "اطلب هذا الموقع الآن ↗",
+                footerText: "© 2026 محمد رجب (aburajab.me) — تصميم وتطوير مواقع إلكترونية وحلول رقمية | عمّان، الأردن"
+            },
+            en: {
+                brandName: "MOHAMMAD RAJAB | STUDIO",
+                navWork: "Website Types",
+                navVideos: "Quality & Success",
+                navLab: "Interactive Game",
+                navFeatures: "Website Add-ons",
+                navPackages: "Packages",
+                navWhatsapp: "WhatsApp",
+                heroBadge: "⚡ Interactive Web & Digital Experience Studio — Amman",
+                heroTitle: "We turn your idea into an integrated digital reality; designing and coding fast, interactive websites that deliver exceptional UX and accelerate your business growth.",
+                heroDesc: "We build all types of websites and platforms: E-Commerce stores, medical consultation portals, gyms, law firms, and complete tourism & booking platforms.",
+                heroCta1: "Start Your Project ↗",
+                heroCta2: "Play Interactive Game 🎮",
+                m1: "Mobile Responsive",
+                m2: "Smooth 60fps Motion",
+                m3: "Bilingual Websites",
+                pill1: "Interactive 3D Network",
+                pill2: "Move cursor or touch to interact",
+                workTitle: "All Website Types Across Every Industry",
+                workSub: "Explore our tailored web solutions and test live demos crafted for maximum performance.",
+                fAll: "All Sectors",
+                fService: "Clinics, Auto & Gyms",
+                fCommerce: "E-Commerce & Tourism",
+                fCorp: "Law Firms & 3D Tech",
+                liveBadge: "● Live Demo",
+                customBadge: "★ Complete Solution",
+                badge3d: "◆ 3D Interactive Design",
+                p1Title: "Auto Repair & Parts Center",
+                p1Desc: "High-contrast interface showcasing diagnostics, maintenance, and parts with instant WhatsApp booking.",
+                p2Title: "Medical Consultations & Clinic Portal",
+                p2Desc: "Complete medical platform showcasing specialties and doctors with instant appointment booking.",
+                p3Title: "E-Commerce Online Store",
+                p3Desc: "Professional storefront with smart shopping cart, product categories, promo codes, and fast checkout.",
+                p4Title: "Gym & Fitness Club Website",
+                p4Desc: "High-energy fitness design featuring class schedules, trainers, memberships, and an interactive BMI calculator.",
+                p5Title: "Law Firm & Legal Consultations",
+                p5Desc: "Authoritative corporate identity showcasing legal practice areas and confidential consultation booking.",
+                p6Title: "Complete Tourism & Booking Platform",
+                p6Desc: "Interactive travel platform to explore destinations, tours, and hotels with smart search and instant booking.",
+                p7Title: "Tech Startups & 3D Interactive Sites",
+                p7Desc: "Futuristic high-contrast UI with 3D visuals and scroll animations for startups and digital products.",
+                btnLive: "Launch Live Demo ↗",
+                btnDetails: "View Specs & Order",
+                vidTitle: "High Quality & Digital Success Showcase",
+                vidSub: "We focus on ultra-fast performance, visual precision, and building digital experiences that elevate your brand.",
+                v1Title: "Superior Speed & Responsiveness",
+                v1Desc: "Clean, optimized code engineered to run smoothly across all smartphones and desktop screens.",
+                v2Title: "Visual Design Built for Growth",
+                v2Desc: "Every section is crafted to capture attention and convert visitors into loyal customers.",
+                labBadge: "🎮 Interactive Coding Lab",
+                labTitle: "Test Our Code: Energy Orb Arcade",
+                labDesc: "Built purely with JavaScript and HTML5 Canvas with zero external libraries — proving our ability to craft custom web games and interactive brand experiences.",
+                labTip1: "Move paddle via Mouse, Touch drag on mobile, or Arrow keys",
+                labTip2: "Catch blue & gold orbs while avoiding red obstacles",
+                labTip3: "Smooth, balanced speed with persistent local High Score",
+                btnPlay: "Start Game ▶",
+                hudScore: "Score",
+                hudBest: "Best",
+                hudLives: "Lives",
+                gameReady: "Ready for the Challenge?",
+                gameSub: "Catch as many digital energy orbs as you can!",
+                featTitle: "Select Features & Add-ons For Your Website",
+                featSub: "Choose from our wide range of interactive and functional modules and send your wishlist directly.",
+                f1: "100% Mobile Responsive Design",
+                f2: "Direct WhatsApp Booking & Chat",
+                f3: "Day & Night Mode Switcher",
+                f4: "Bilingual Support (AR / EN)",
+                f5: "Smart Appointment Booking System",
+                f6: "E-Commerce Store & Cart",
+                f7: "Online Payment & COD Integration",
+                f8: "Google Maps & Branch Locator",
+                f9: "Search Engine Optimization (SEO)",
+                f10: "Interactive Scroll & 3D Elements",
+                f11: "Admin Dashboard & CMS",
+                f12: "Digital QR Menu System",
+                f13: "Custom Interactive Calculators",
+                f14: "HD Photo & Video Gallery",
+                f15: "Customer Reviews & Testimonials",
+                f16: "Analytics & Ad Pixels Integration",
+                selectedCountLabel: "Selected Features Count:",
+                btnSendFeatures: "Send Features via WhatsApp ↗",
+                pkgSectionTitle: "Design & Development Packages",
+                pkgSectionSub: "Choose the package tier that fits your project scope and reach out to customize it.",
+                pkg1Name: "Lite Package",
+                pkg1Desc: "Fast, practical launch for startups and solo businesses.",
+                pkg1F1: "Modern 100% mobile-responsive landing page",
+                pkg1F2: "Core services showcase & contact info",
+                pkg1F3: "Direct WhatsApp & phone call buttons",
+                pkg1F4: "Ultra-fast loading and clean UX",
+                mostPopular: "Most Popular",
+                pkg2Name: "Standard Package",
+                pkg2Desc: "Complete solution for clinics, centers, stores, and service companies.",
+                pkg2F1: "Multi-section website with engaging interactive UI",
+                pkg2F2: "Smart appointment booking or order form",
+                pkg2F3: "Google Maps & SEO optimization",
+                pkg2F4: "HD photo and video gallery",
+                pkg3Name: "Pro Package",
+                pkg3Desc: "Advanced interactive engineering for platforms, stores, and enterprises.",
+                pkg3F1: "Full studio experience (Day/Night + Bilingual AR/EN)",
+                pkg3F2: "Advanced scroll animations & custom interactions",
+                pkg3F3: "Full E-Commerce or booking platform",
+                pkg3F4: "Ongoing technical support & maintenance",
+                btnPkgOrder: "Request Lite Package",
+                btnPkgOrder2: "Request Standard Package",
+                btnPkgOrder3: "Request Pro Package",
+                btnClose: "Close",
+                btnRequestSimilar: "Request This Website ↗",
+                footerText: "© 2026 Mohammad Rajab (aburajab.me) — Interactive Web Design & Development | Amman, Jordan"
+            }
+        };
+
+        const langToggle = document.getElementById('langToggle');
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            langToggle.textContent = lang === 'ar' ? '🌐 EN' : '🌐 عربي';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) el.textContent = i18n[lang][key];
+            });
+            applyTheme();
+            updateSoundLabel();
+            updateFeaturesSummary();
+        }
+
+        langToggle.addEventListener('click', () => {
+            setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        });
+
+        /* 7. Portfolio Category Filter */
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('.project-card').forEach(card => {
+                    card.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? 'flex' : 'none';
+                });
+            });
+        });
+
+        /* 8. Interactive Website Add-ons Selector (No Prices) */
+        const featChips = document.querySelectorAll('.feat-chip');
+        const selectedCountBadge = document.getElementById('selectedCountBadge');
+        const selectedListPreview = document.getElementById('selectedListPreview');
+
+        function updateFeaturesSummary() {
+            const selected = [];
+            featChips.forEach(chip => {
+                if (chip.classList.contains('selected')) {
+                    selected.push(currentLang === 'ar' ? chip.getAttribute('data-ar') : chip.getAttribute('data-en'));
+                }
+            });
+            selectedCountBadge.textContent = selected.length;
+            selectedListPreview.textContent = selected.length
+                ? selected.join(' • ')
+                : (currentLang === 'ar' ? 'اختر ميزة واحدة على الأقل لإرسال طلبك' : 'Select at least one feature');
+        }
+
+        featChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chip.classList.toggle('selected');
+                updateFeaturesSummary();
+            });
+        });
+
+        function sendFeaturesRequest() {
+            const selected = [];
+            featChips.forEach(chip => {
+                if (chip.classList.contains('selected')) {
+                    selected.push(currentLang === 'ar' ? chip.getAttribute('data-ar') : chip.getAttribute('data-en'));
+                }
+            });
+            const listText = selected.length ? selected.join('%0A- ') : 'تصميم موقع إلكتروني';
+            const msg = currentLang === 'ar'
+                ? `مرحباً محمد، أرغب بتصميم موقع إلكتروني بالمواصفات التالية:%0A- ${listText}`
+                : `Hi Mohammad, I would like a website with these features:%0A- ${listText}`;
+            window.open(`https://wa.me/962797648133?text=${msg}`, '_blank');
+        }
+
+        /* 9. Specs Modal */
+        const modal = document.getElementById('specsModal');
+        const modalData = {
+            ecommerce: {
+                ar: { title: "متجر إلكتروني متكامل (E-Commerce)", desc: "تصميم متجر سريع لعرض المنتجات، تصنيفات متعددة، سلة مشتريات تفاعلية، كوبونات خصم، وربط الدفع عند الاستلام أو البطاقات البنكية." },
+                en: { title: "Complete E-Commerce Store", desc: "Fast storefront with product categories, interactive cart, discount coupons, and COD/card payment integration." }
+            },
+            gym: {
+                ar: { title: "موقع جيم ونادي رياضي (Gym)", desc: "موقع رياضي عصري يعرض برامج التدريب، مواعيد الحصص، اشتراكات العضوية، وحاسبة تفاعلية لكتلة الجسم والسعرات." },
+                en: { title: "Gym & Fitness Club Website", desc: "Dynamic fitness website with class schedules, membership plans, and interactive BMI/calorie tools." }
+            },
+            law: {
+                ar: { title: "موقع مؤسسة قانونية للمحاماة والاستشارات", desc: "موقع رسمي يعكس الثقة والهيبة القانونية، يعرض مجالات التخصص، فريق المحامين، ونظام حجز استشارات قانونية بسرية تامة." },
+                en: { title: "Law Firm & Legal Consultations Website", desc: "Prestigious corporate presence showcasing legal practice areas, attorneys, and confidential consultation booking." }
+            },
+            tourism: {
+                ar: { title: "منصة ويب متكاملة للسياحة والحجوزات", desc: "منصة سياحية متكاملة لعرض البرامج السياحية، الفنادق، والرحلات مع فلترة ذكية للوجهات ونظام حجز فوري متعدد اللغات." },
+                en: { title: "Complete Tourism & Booking Platform", desc: "Comprehensive travel platform with destination filtering, tour packages, and instant multilingual booking." }
+            },
+            tech3d: {
+                ar: { title: "مواقع الشركات التقنية والـ 3D التفاعلية", desc: "واجهات مستقبلية عالية التباين مع رسوميات ثلاثية الأبعاد وحركات Scroll تفاعلية مصممة للشركات التقنية والتطبيقات." },
+                en: { title: "Tech Startups & 3D Interactive Sites", desc: "Futuristic high-contrast UI with 3D visuals and interactive scroll animations." }
+            }
+        };
+
+        function openSpecsModal(key) {
+            const item = modalData[key][currentLang];
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDesc').textContent = item.desc;
+            document.getElementById('modalWhatsappBtn').href = `https://wa.me/962797648133?text=${encodeURIComponent('مرحباً محمد، أرغب بالاستفسار عن: ' + item.title)}`;
+            modal.classList.add('open');
+        }
+        function closeSpecsModal() { modal.classList.remove('open'); }
+        modal.addEventListener('click', e => { if (e.target === modal) closeSpecsModal(); });
+
+        /* 10. Built-in HTML5 Canvas Arcade Game (Slower, Balanced Speed) */
+        const canvas = document.getElementById('arcadeCanvas');
+        const ctx = canvas.getContext('2d');
+        const overlay = document.getElementById('gameOverlay');
+        const scoreVal = document.getElementById('scoreVal');
+        const bestVal = document.getElementById('bestVal');
+        const livesVal = document.getElementById('livesVal');
+        const soundToggle = document.getElementById('soundToggle');
+
+        let bestScore = parseInt(localStorage.getItem('aburajab_best') || '0', 10);
+        bestVal.textContent = bestScore;
+
+        let soundEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTone(freq, type, duration) {
+            if (!soundEnabled) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) { }
+        }
+
+        function updateSoundLabel() {
+            soundToggle.innerHTML = soundEnabled
+                ? `🔊 <span>${currentLang === 'ar' ? 'الصوت مفعّل' : 'Sound On'}</span>`
+                : `🔇 <span>${currentLang === 'ar' ? 'الصوت مكتوم' : 'Muted'}</span>`;
+        }
+
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            updateSoundLabel();
+        });
+
+        let gameRunning = false;
+        let score = 0;
+        let lives = 3;
+        let paddle = { x: 205, y: 325, w: 110, h: 14 };
+        let orbs = [];
+        let particles = [];
+        let keys = {};
+
+        function spawnOrb() {
+            const r = Math.random();
+            let kind = 'cyan';
+            if (r > 0.80) kind = 'red';
+            else if (r > 0.62) kind = 'gold';
+            orbs.push({
+                x: 26 + Math.random() * (canvas.width - 52),
+                y: -15,
+                radius: kind === 'gold' ? 11 : 10,
+                /* Slower, comfortable fall speed */
+                speed: 1.35 + Math.random() * 0.95 + Math.min(1.4, score * 0.004),
+                kind
+            });
+        }
+
+        function burst(x, y, color) {
+            for (let i = 0; i < 12; i++) {
+                particles.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: (Math.random() - 0.5) * 5,
+                    life: 1,
+                    color
+                });
+            }
+        }
+
+        function startGame() {
+            score = 0;
+            lives = 3;
+            orbs = [];
+            particles = [];
+            scoreVal.textContent = '0';
+            livesVal.textContent = '❤️❤️❤️';
+            overlay.classList.add('hidden');
+            gameRunning = true;
+            playTone(520, 'sine', 0.15);
+            requestAnimationFrame(gameLoop);
+        }
+
+        document.getElementById('startGameBtn').addEventListener('click', startGame);
+        document.getElementById('overlayStartBtn').addEventListener('click', startGame);
+
+        function setPaddleFromClientX(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const posX = (clientX - rect.left) * scaleX;
+            paddle.x = Math.max(0, Math.min(canvas.width - paddle.w, posX - paddle.w / 2));
+        }
+
+        canvas.addEventListener('mousemove', e => { if (gameRunning) setPaddleFromClientX(e.clientX); });
+        canvas.addEventListener('touchmove', e => {
+            if (gameRunning && e.touches[0]) setPaddleFromClientX(e.touches[0].clientX);
+        }, { passive: true });
+
+        window.addEventListener('keydown', e => { keys[e.key] = true; });
+        window.addEventListener('keyup', e => { keys[e.key] = false; });
+
+        let frameCount = 0;
+        function gameLoop() {
+            if (!gameRunning) return;
+            frameCount++;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.07)';
+            ctx.lineWidth = 1;
+            for (let gx = 0; gx < canvas.width; gx += 40) {
+                ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+            }
+
+            if (keys['ArrowLeft']) paddle.x = Math.max(0, paddle.x - 6);
+            if (keys['ArrowRight']) paddle.x = Math.min(canvas.width - paddle.w, paddle.x + 6);
+
+            const grad = ctx.createLinearGradient(paddle.x, 0, paddle.x + paddle.w, 0);
+            grad.addColorStop(0, '#38bdf8');
+            grad.addColorStop(1, '#818cf8');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 8);
+            ctx.fill();
+
+            /* Slower spawn rate */
+            if (frameCount % Math.max(44, 74 - Math.floor(score / 25)) === 0) spawnOrb();
+
+            for (let i = orbs.length - 1; i >= 0; i--) {
+                const o = orbs[i];
+                o.y += o.speed;
+
+                const color = o.kind === 'cyan' ? '#38bdf8' : o.kind === 'gold' ? '#fbbf24' : '#f43f5e';
+                ctx.fillStyle = color;
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 12;
+                ctx.beginPath();
+                ctx.arc(o.x, o.y, o.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                if (o.y + o.radius >= paddle.y && o.y - o.radius <= paddle.y + paddle.h &&
+                    o.x >= paddle.x - 6 && o.x <= paddle.x + paddle.w + 6) {
+                    if (o.kind === 'red') {
+                        lives--;
+                        livesVal.textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
+                        burst(o.x, o.y, '#f43f5e');
+                        playTone(160, 'sawtooth', 0.25);
+                    } else {
+                        const pts = o.kind === 'gold' ? 25 : 10;
+                        score += pts;
+                        scoreVal.textContent = score;
+                        if (score > bestScore) {
+                            bestScore = score;
+                            bestVal.textContent = bestScore;
+                            localStorage.setItem('aburajab_best', bestScore);
+                        }
+                        burst(o.x, o.y, color);
+                        playTone(o.kind === 'gold' ? 780 : 580, 'sine', 0.12);
+                    }
+                    orbs.splice(i, 1);
+                    continue;
+                }
+
+                if (o.y > canvas.height + 20) orbs.splice(i, 1);
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= 0.04;
+                if (p.life <= 0) { particles.splice(i, 1); continue; }
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, 4, 4);
+                ctx.globalAlpha = 1;
+            }
+
+            if (lives <= 0) {
+                gameRunning = false;
+                document.getElementById('overlayTitle').textContent = currentLang === 'ar' ? `انتهت الجولة! نتيجتك: ${score}` : `Game Over! Score: ${score}`;
+                document.getElementById('overlaySub').textContent = currentLang === 'ar' ? 'هل تريد لعبة أو ميزة تفاعلية مشابهة لموقعك؟' : 'Want a custom interactive game or feature for your brand?';
+                overlay.classList.remove('hidden');
+                return;
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Initialize defaults
+        applyTheme();
+        updateFeaturesSummary();
+    </script>
 </body>
+
 </html>
